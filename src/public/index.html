@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>早押しボタン</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="top-page">
+  <main class="top-container">
+    <h1 class="app-title">早押しボタン</h1>
+    <button id="createRoomBtn" class="btn btn-primary btn-large">部屋を作る</button>
+    <p class="hint">または、受け取ったURLから直接入室してください</p>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+    const socket = io();
+    const createBtn = document.getElementById('createRoomBtn');
+
+    createBtn.addEventListener('click', () => {
+      createBtn.disabled = true;
+      socket.emit('create_room', ({ roomId, hostToken }) => {
+        sessionStorage.setItem(`host_${roomId}`, hostToken);
+        window.location.href = `/room/${roomId}`;
+      });
+    });
+  </script>
+</body>
+</html>

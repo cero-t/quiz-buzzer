@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>早押しボタン</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <!-- 名前入力モーダル（デフォルト表示、ホストは JS で即座に非表示） -->
+  <div id="nameModal" class="modal-overlay">
+    <div class="modal">
+      <h2>お名前を入力してください</h2>
+      <input id="nameInput" type="text" class="name-input" maxlength="20"
+             placeholder="山田太郎" autocomplete="off">
+      <button id="joinBtn" class="btn btn-primary">入室する</button>
+      <p id="nameError" class="error-msg" hidden></p>
+    </div>
+  </div>
+
+  <!-- 画面フラッシュ用オーバーレイ -->
+  <div id="flashOverlay" class="flash-overlay"></div>
+
+  <!-- メイン UI（入室後に表示） -->
+  <div id="roomUI" class="room-ui" hidden>
+
+    <header class="room-header">
+      <span class="app-name">早押しボタン</span>
+      <span id="roomIdSpan" class="room-id">部屋: <code id="roomIdDisplay"></code></span>
+      <span id="hostBadge" class="host-badge" hidden>HOST</span>
+      <!-- ホスト専用: URL 共有バー（2行目） -->
+      <div id="hostUrlBar" class="host-url-bar" hidden>
+        <input id="roomUrlInput" class="room-url-input" type="text" readonly>
+        <button id="copyUrlBtn" class="btn-copy">コピー</button>
+      </div>
+    </header>
+
+    <!-- ホスト専用: リセットボタン -->
+    <section id="hostControls" class="host-controls" hidden>
+      <button id="resetBtn" class="btn btn-reset" disabled>次の問題（リセット）</button>
+    </section>
+
+    <!-- 参加者専用: 早押しボタン -->
+    <section id="buzzerSection" class="buzzer-section" hidden>
+      <button id="buzzerBtn" class="buzzer-btn">
+        <span id="buzzerLabel" class="buzzer-label">PUSH!</span>
+      </button>
+      <p class="buzzer-hint">ボタンを押すと次のリセットまで押せなくなります</p>
+    </section>
+
+    <!-- 押した順 -->
+    <div class="section-card">
+      <h2 class="section-title">押した順</h2>
+      <ol id="pressOrderList" class="press-order-list">
+        <li class="empty-msg">まだ誰も押していません</li>
+      </ol>
+    </div>
+
+    <!-- 参加者一覧 -->
+    <div class="section-card">
+      <h2 class="section-title">参加者 <span id="participantCount">(0人)</span></h2>
+      <ul id="participantList" class="participant-list"></ul>
+    </div>
+
+  </div>
+
+  <!-- 部屋が見つからない場合 -->
+  <div id="roomNotFound" class="error-page" hidden>
+    <p>この部屋は存在しないか、すでに閉じられました。</p>
+    <a href="/" class="btn btn-primary">トップへ戻る</a>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <!-- ホストはモーダルをフラッシュさせないよう即座に非表示 -->
+  <script>
+    const _rid = location.pathname.split('/')[2];
+    if (sessionStorage.getItem('host_' + _rid)) {
+      document.getElementById('nameModal').hidden = true;
+    }
+  </script>
+  <script src="/client.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "quiz-buzzer",
+  "version": "1.0.0",
+  "description": "Online quiz buzzer system",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "nanoid": "^5.0.7",
+    "socket.io": "^4.7.5"
+  }
+}

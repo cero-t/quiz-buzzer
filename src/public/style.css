@@ -1,0 +1,507 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* hidden 属性を CSS の display 指定より確実に優先させる */
+[hidden] {
+  display: none !important;
+}
+
+:root {
+  --bg:           #f1f5f9;
+  --surface:      #ffffff;
+  --primary:      #6366f1;
+  --primary-dark: #4f46e5;
+  --success:      #22c55e;
+  --success-dark: #16a34a;
+  --danger:       #ef4444;
+  --danger-dark:  #dc2626;
+  --text:         #1e293b;
+  --text-muted:   #64748b;
+  --border:       #e2e8f0;
+  --gold:         #f59e0b;
+  --radius:       12px;
+  --shadow:       0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100dvh;
+}
+
+/* ── ボタン共通 ─────────────────────────────────────────────────────────── */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, opacity 0.15s, transform 0.1s;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--primary-dark);
+}
+
+.btn-large {
+  padding: 1.25rem 2.5rem;
+  font-size: 1.25rem;
+  border-radius: 16px;
+}
+
+.btn-reset {
+  background: var(--danger);
+  color: white;
+  width: 100%;
+  padding: 1rem;
+  font-size: 1.1rem;
+  border-radius: var(--radius);
+}
+
+.btn-reset:hover:not(:disabled) {
+  background: var(--danger-dark);
+}
+
+/* ── トップページ ────────────────────────────────────────────────────────── */
+
+.top-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100dvh;
+}
+
+.top-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  padding: 2rem;
+  text-align: center;
+}
+
+.app-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.hint {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* ── 名前入力モーダル ────────────────────────────────────────────────────── */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  padding: 1rem;
+}
+
+.modal {
+  background: var(--surface);
+  border-radius: 20px;
+  padding: 2rem;
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  box-shadow: var(--shadow);
+}
+
+.modal h2 {
+  font-size: 1.2rem;
+  text-align: center;
+}
+
+.name-input {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 1.1rem;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.name-input:focus {
+  border-color: var(--primary);
+}
+
+.error-msg {
+  color: var(--danger);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+/* ── 部屋ページ: メイン UI ──────────────────────────────────────────────── */
+
+.room-ui {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 1rem 1rem 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* ── ヘッダー ──────────────────────────────────────────────────────────── */
+
+.room-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.app-name {
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.room-id {
+  flex: 1;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.room-id code {
+  font-family: monospace;
+  letter-spacing: 0.05em;
+}
+
+.host-badge {
+  background: var(--primary);
+  color: white;
+  padding: 0.2rem 0.6rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.host-absent {
+  width: 100%;
+  background: #fef3c7;
+  color: #92400e;
+  padding: 0.3rem 0.6rem;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  margin-top: 0.25rem;
+}
+
+/* ── ホスト URL バー ────────────────────────────────────────────────────── */
+
+.host-url-bar {
+  width: 100%;          /* flex-wrap により 2行目に折り返す */
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin-top: 0.25rem;
+}
+
+.room-url-input {
+  flex: 1;
+  padding: 0.5rem 0.75rem;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  background: var(--bg);
+  outline: none;
+  cursor: text;
+  min-width: 0;         /* flex 子要素のはみ出し防止 */
+}
+
+.btn-copy {
+  flex-shrink: 0;
+  padding: 0.5rem 1rem;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn-copy:hover {
+  background: var(--primary-dark);
+}
+
+.btn-copy:active {
+  transform: scale(0.96);
+}
+
+.btn-copy.copied {
+  background: var(--success);
+}
+
+/* ── ホストコントロール ──────────────────────────────────────────────────── */
+
+.host-controls {
+  margin-top: 2.5rem;
+  margin-bottom: 2.5rem;
+}
+
+/* ── 早押しボタン ───────────────────────────────────────────────────────── */
+
+.buzzer-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 2.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.buzzer-btn {
+  width: 100%;
+  min-height: 220px;
+  background: linear-gradient(145deg, var(--success), var(--success-dark));
+  color: white;
+  border: none;
+  border-radius: 24px;
+  cursor: pointer;
+  transition: transform 0.1s, filter 0.15s, background 0.2s;
+  box-shadow: 0 8px 28px rgba(34, 197, 94, 0.4);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.buzzer-btn:active:not(:disabled) {
+  transform: scale(0.97);
+  filter: brightness(0.9);
+}
+
+.buzzer-btn.pressed,
+.buzzer-btn:disabled {
+  background: #94a3b8;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.buzzer-label {
+  display: block;
+  font-size: 3rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  pointer-events: none;
+}
+
+.buzzer-hint {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* ── セクションカード ────────────────────────────────────────────────────── */
+
+.section-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 1rem;
+  box-shadow: var(--shadow);
+}
+
+.section-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 0.75rem;
+}
+
+/* ── 押した順リスト ──────────────────────────────────────────────────────── */
+
+.press-order-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.empty-msg {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  text-align: center;
+  padding: 0.5rem 0;
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.press-order-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+  background: var(--bg);
+  animation: slide-in 0.3s ease-out;
+}
+
+.press-order-item.rank-1 {
+  background: #fef3c7;
+  border: 2px solid var(--gold);
+}
+
+.rank {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  min-width: 2.5rem;
+}
+
+.press-order-item.rank-1 .rank {
+  color: var(--gold);
+}
+
+.press-name {
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.press-order-item.rank-1 .press-name {
+  font-size: 1.1rem;
+}
+
+/* ── 参加者リスト ────────────────────────────────────────────────────────── */
+
+.participant-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.participant-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.25rem;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  transition: opacity 0.2s;
+}
+
+.participant-item.pressed {
+  opacity: 0.55;
+}
+
+.dot {
+  font-size: 0.7rem;
+  width: 1rem;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.participant-item.pressed .dot {
+  color: var(--success);
+}
+
+.pname {
+  flex: 1;
+}
+
+.pressed-tag {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  background: var(--border);
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+}
+
+/* ── 画面フラッシュ ──────────────────────────────────────────────────────── */
+
+.flash-overlay {
+  position: fixed;
+  inset: 0;
+  background: white;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 200;
+}
+
+@keyframes flash {
+  0%   { opacity: 0.65; }
+  100% { opacity: 0; }
+}
+
+.flash-overlay.flash-active {
+  animation: flash 0.5s ease-out forwards;
+}
+
+/* ── エラーページ ────────────────────────────────────────────────────────── */
+
+.error-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100dvh;
+  gap: 1.5rem;
+  text-align: center;
+  padding: 2rem;
+  color: var(--text-muted);
+}
+
+/* ── デスクトップ調整 ────────────────────────────────────────────────────── */
+
+@media (min-width: 640px) {
+  .buzzer-btn {
+    min-height: 260px;
+  }
+
+  .buzzer-label {
+    font-size: 4rem;
+  }
+}
